@@ -1,31 +1,32 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Outfit } from "next/font/google";
+import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const barlowCondensed = Barlow_Condensed({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
+  style: ["normal"],
 });
 
-const outfit = Outfit({
+const sourceSans = Source_Sans_3({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Triade Automação | Soluções Avançadas",
-  description: "Especialistas em prover serviços e soluções para a indústria de processo (química, alimentícia, petroquímica, mineração e siderurgia).",
+  title: "Tríade Automação | Soluções Industriais de Processo",
+  description:
+    "Especialistas em serviços e soluções de automação e controle para a indústria de processo: química, alimentícia, petroquímica, mineração e siderurgia.",
+  keywords: "automação industrial, controle de processos, DCS, PLC, instrumentação, HAZOP, SIS",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${spaceGrotesk.variable} ${outfit.variable}`}>
+    <html lang="pt-BR" className={`${barlowCondensed.variable} ${sourceSans.variable}`}>
       <body>{children}</body>
     </html>
   );
